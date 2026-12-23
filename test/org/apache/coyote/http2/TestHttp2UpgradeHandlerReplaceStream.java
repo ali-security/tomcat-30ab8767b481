@@ -128,9 +128,9 @@ public class TestHttp2UpgradeHandlerReplaceStream {
      */
     private static Stream startTrailerHeaders(Http2UpgradeHandler handler, int streamId) throws Exception {
         HpackDecoder hpackDecoder = handler.getHpackDecoder();
-        hpackDecoder.setHeaderEmitter(handler.headersStart(streamId, false));
+        handler.headersStart(streamId, false);
         Stream stream = (Stream) hpackDecoder.getHeaderEmitter();
-        hpackDecoder.setHeaderEmitter(handler.headersStart(streamId, true));
+        handler.headersStart(streamId, true);
         return stream;
     }
 
